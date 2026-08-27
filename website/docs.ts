@@ -237,6 +237,19 @@ const cordisTutorial = pairedPages(([
   ...(file === 'index.md' ? { sourceAliases: ['docs/cordis-tutorial'] } : {}),
 })))
 
+const sourceStudy = pairedPages(([
+  ['index.md', '总览', 'Overview'],
+  ['a1-no-privileged-core.md', 'A1. 没有特权内核', 'A1. No privileged core'],
+] as const).map(([file, rootLabel, enLabel], order): PairedPage => ({
+  source: `docs/source-study/${file}`,
+  route: `develop/source-study/${file}`,
+  label: { root: rootLabel, en: enLabel },
+  sidebar: { root: 'zh-develop', en: 'en-develop' },
+  section: { root: '源码研读', en: 'Source study' },
+  order,
+  ...(file === 'index.md' ? { sourceAliases: ['docs/source-study'] } : {}),
+})))
+
 const cordisPrimerReference = pairedPages([
   {
     source: 'docs/cordis-primer.md',
@@ -439,7 +452,7 @@ export interface DocsSection {
 const sections: Record<DocsLocale, readonly DocsSection[]> = {
   root: [
     { label: '入门' }, { label: 'SDK' },
-    { label: '基础' }, { label: '框架能力' }, { label: '实战' }, { label: 'Cordis 框架教程' },
+    { label: '基础' }, { label: '框架能力' }, { label: '实战' }, { label: 'Cordis 框架教程' }, { label: '源码研读' },
     { label: '概念' }, { label: '生成参考' }, { label: 'Cordis API' }, { label: '开发手册' },
     { label: '总览' },
     { label: '内核与作用域', collapsed: true },
@@ -451,7 +464,7 @@ const sections: Record<DocsLocale, readonly DocsSection[]> = {
   ],
   en: [
     { label: 'Guide' }, { label: 'SDK' },
-    { label: 'Basics' }, { label: 'Framework' }, { label: 'Practice' }, { label: 'Cordis framework tutorial' },
+    { label: 'Basics' }, { label: 'Framework' }, { label: 'Practice' }, { label: 'Cordis framework tutorial' }, { label: 'Source study' },
     { label: 'Concepts' }, { label: 'Generated reference' }, { label: 'Cordis Core API' }, { label: 'Cookbook' },
     { label: 'Overview' },
     { label: 'Core and scopes', collapsed: true },
@@ -485,6 +498,7 @@ export const docsPages: DocsPage[] = [
   ...homeAndGuide,
   ...develop,
   ...cordisTutorial,
+  ...sourceStudy,
   ...cordisPrimerReference,
   ...subsystemsReference,
   ...reference,
